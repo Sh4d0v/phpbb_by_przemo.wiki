@@ -41,6 +41,7 @@ Wprowadzono również przegląd ACP i statyczny audyt bezpieczeństwa repozytori
 - Naprawiono podstrony konfiguracji załączników, kategorii, limitów i synchronizacji, usuwając próbę zwolnienia wyniku zapytania zwolnionego już wcześniej przez `common.php`.
 - Uodporniono formularz pól profilu na brak tabeli oraz nieprzesłane pola formularza, tak aby strona nadal mogła się wyświetlić i pozwolić na utworzenie pierwszego pola.
 - Usunięto nieaktualną zakładkę Uaktualnienia i plik przekierowujący do nieistniejącej strony autora.
+- Naprawiono pustą stronę „Użytkownicy → Pola w profilu”: `get_tree_option()` przekazuje teraz pustą listę wykluczonych for jako tablicę do `in_array()`. Zabezpieczono też zamykanie niezainicjowanych uchwytów katalogu na stronie głównej Panelu Administracyjnego.
 
 ## Sprawdzenia i ograniczenia
 
