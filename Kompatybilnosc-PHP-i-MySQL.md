@@ -25,14 +25,14 @@ MySQL publikuje osobne serie LTS i Innovation:
 
 1.13.0 modernizuje część archiwalnego kodu phpBB2, w tym obsługę składni PHP 8, wycofanych funkcji PHP, sterownika `mysqli` i weryfikacji haseł. Konfiguracje dawnych sterowników `mysql` i `mysql4` są kierowane do `mysqli`. Nie oznacza to, że każda funkcja forum została przetestowana ze wszystkimi aktualnymi wydaniami PHP i MySQL.
 
-Ostatnie poprawki 1.13.0 uwzględniają błędy z prób na hostingu z PHP 8.4–8.5. Przykładowo, e-mailowe powiadomienie o prywatnej wiadomości mogło wywołać błąd typu po zapisaniu wiadomości; poprawkę publikuje commit [`df6fe69`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/df6fe69). Pełna ponowna weryfikacja działania po wdrożeniu tej poprawki pozostaje do wykonania.
+Poprawki 1.13.0 powstawały m.in. na podstawie błędów zgłoszonych przy uruchomieniu na PHP 8.4–8.5. Najnowszy commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza przegląd ACP i zabezpieczeń, m.in. obsługę importu stylów, pobieranie zdalnych plików, CSRF wybranych narzędzi oraz odporność na błędne dane. Nie oznacza to potwierdzenia pełnego działania wszystkich funkcji na tych wersjach PHP.
 
 ### Co zostało sprawdzone
 
-- Wcześniejszy przegląd składni 289 plików PHP wykonano lokalnie na PHP 8.2.28.
-- Pliki zmienione w commicie `df6fe69` przeszły lokalne sprawdzenie składni PHP 8.2.28.
-- Próby na PHP 8.4–8.5 ujawniły problemy środowiska uruchomieniowego; dlatego nie ma podstaw, by deklarować pełną zgodność wszystkich funkcji na tych wersjach.
-- Nie wykonano pełnej instalacji, migracji danych ani testów regresyjnych na MySQL 9.7.4 lub MySQL 26.10.0.
+- Po commicie `db0c28a` wszystkie 289 plików PHP przeszły lokalny `php -l` na PHP 8.2.28.
+- Zweryfikowano wszystkie 450 wpisów sum kontrolnych i rozmiarów w `check_data.php`.
+- Wykonano statyczne wyszukiwanie ryzykownych konstrukcji; podsumowanie oraz pozostałe ryzyka opisuje [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
+- Nie wykonano pełnej instalacji, migracji ani testów funkcjonalnych na PHP 8.4/8.5 lub MySQL 9.7.4/26.10.0. Nie ma podstaw do deklarowania pełnej zgodności z tymi wydaniami.
 
 ## Zalecenia wdrożeniowe
 

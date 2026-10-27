@@ -24,8 +24,19 @@ Commit [`df6fe69`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/df6fe69) uzu
 - zabezpiecza brakujące indeksy w podglądach postów i brakujące wartości w profilu oraz formularzu publikowania;
 - aktualizuje sumy kontrolne i rozmiary zmienionych plików w `check_data.php`.
 
+## Uzupełniający audyt i poprawki — 27 października 2026
+
+Commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza poprawki 1.13.0 o przegląd ACP i statyczny audyt bezpieczeństwa repozytorium:
+
+- Utwardzono obsługę brakujących i niepoprawnych danych w wybranych narzędziach ACP, m.in. przebudowie indeksu wyszukiwarki, konfiguracji, mailach grupowych, emotikonach i statystykach.
+- Usunięto `eval()` z podstawiania pól szablonów e-maili; odczyt wybranych danych serializowanych blokuje tworzenie obiektów PHP.
+- Import stylów sprawdza ścieżki archiwum, odrzuca dowiązania symboliczne i ogranicza rozmiar oraz liczbę wpisów. Sprawdzane są także katalogi stylów dołączanych w konfiguracji ACP.
+- Pobieranie obrazów profilu i feedu aktualizacji stylów ograniczono do publicznych adresów IPv4, HTTP/80, odpowiedzi 200, limitu rozmiaru i czasu. Pliki uploadu otrzymują losowe nazwy i ograniczone prawa.
+- `check_files.php` i `dbloader/` otrzymały tokeny CSRF dla obsługiwanych zmian stanu; naprawiono również obsługę formularzy napraw w `check_files.php`.
+- Odświeżono cały manifest `check_data.php` i sprawdzono jego 450 sum oraz rozmiarów.
+
 ## Sprawdzenia i ograniczenia
 
-Wcześniej sprawdzono składnię 289 plików PHP na lokalnym PHP 8.2.28. Zmienione w powyższym commicie pliki ponownie przeszły `php -l` na PHP 8.2.28. Ręczne próby na zgłoszonym hostingu z PHP 8.4–8.5 ujawniły błędy, które były podstawą kolejnych poprawek; pełna funkcjonalność po wdrożeniu commita `df6fe69` nie została jeszcze potwierdzona. Migracji ani pełnego działania aplikacji nie sprawdzono na aktualnych wydaniach MySQL. Nie publikujemy więc gwarantowanej macierzy zgodności z najnowszym PHP/MySQL.
+Po commicie `db0c28a` składnię 289 plików PHP sprawdzono lokalnie na PHP 8.2.28. Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytorium. Wcześniejsze ręczne próby na hostingu z PHP 8.4–8.5 wykazały błędy, które były podstawą kolejnych poprawek, ale pełna funkcjonalność po wdrożeniu najnowszego commita nie została potwierdzona. Nie wykonano testów integracyjnych z MySQL ani instalacji i migracji na współczesnej bazie. Nie publikujemy więc gwarantowanej macierzy zgodności z najnowszym PHP/MySQL.
 
-To wydanie nie zamyka wszystkich ryzyk bezpieczeństwa. Do dalszego audytu pozostają ręcznie składane zapytania SQL, kodowanie wyjścia HTML, pobieranie zdalnych avatarów (SSRF), sesje i cookies oraz formularze mutujące. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
+Audyt nie usuwa wszystkich ryzyk. W repozytorium pozostają ręcznie składane zapytania SQL, niejednolite kodowanie HTML, historyczny mechanizm sesji i cookies oraz formularze bez globalnego CSRF. `eval()` w kompilatorze szablonów/BBCode i warunkach modułów statystyk pozostaje zależny od lokalnych plików kodu i konfiguracji; nie instaluj niezaufanych stylów ani modułów. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
