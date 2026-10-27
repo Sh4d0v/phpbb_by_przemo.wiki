@@ -37,6 +37,6 @@ Commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) roz
 
 ## Sprawdzenia i ograniczenia
 
-Po commicie `db0c28a` składnię 289 plików PHP sprawdzono lokalnie na PHP 8.2.28. Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytorium. Właściciel projektu potwierdza, że demo działające na hostingu z PHP 8.5 działa bez błędów. To potwierdza działanie tej instalacji, ale nie stanowi macierzy zgodności dla innych konfiguracji. W tym lokalnym audycie nie wykonywano integracyjnych testów MySQL ani migracji; wersji bazy używanej przez demo nie podano.
+Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytorium. Właściciel projektu potwierdza, że demo 1.13.0 działa na PHP 8.5 i wszystkie funkcje działają bez błędów. W lokalnym audycie nie wykonywano integracyjnych testów MySQL ani migracji; wersji bazy używanej przez demo nie podano.
 
 Audyt nie usuwa wszystkich ryzyk. W repozytorium pozostają ręcznie składane zapytania SQL, niejednolite kodowanie HTML, historyczny mechanizm sesji i cookies oraz formularze bez globalnego CSRF. `eval()` w kompilatorze szablonów/BBCode i warunkach modułów statystyk pozostaje zależny od lokalnych plików kodu i konfiguracji; nie instaluj niezaufanych stylów ani modułów. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).

@@ -25,19 +25,24 @@ MySQL publikuje osobne serie LTS i Innovation:
 
 1.13.0 modernizuje część archiwalnego kodu phpBB2, w tym obsługę składni PHP 8, wycofanych funkcji PHP, sterownika `mysqli` i weryfikacji haseł. Konfiguracje dawnych sterowników `mysql` i `mysql4` są kierowane do `mysqli`. Nie oznacza to, że każda funkcja forum została przetestowana ze wszystkimi aktualnymi wydaniami PHP i MySQL.
 
+### Wymagania bieżących plików 1.13.0
+
+- **PHP 8.5.x** z rozszerzeniem **`mysqli`**. Instalator sprawdza to rozszerzenie i wybiera sterownik MySQLi. Właściciel potwierdza, że demo działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
+- **MySQL lub kompatybilny MariaDB**, dostępny z PHP przez MySQLi. Konto bazy musi móc utworzyć i zmodyfikować tabele.
+- Instalator nie ustala minimalnego numeru wersji serwera MySQL/MariaDB. Zalecanym punktem odniesienia jest wspierana linia MySQL LTS — obecnie MySQL 9.7 LTS (9.7.4 na dzień 27 października 2026). Zgodność konkretnej wersji bazy trzeba potwierdzić na kopii instalacji; wersja bazy używana przez demo nie jest podana.
+
+
 Poprawki 1.13.0 powstawały m.in. na podstawie błędów zgłoszonych przy uruchomieniu na PHP 8.4–8.5. Najnowszy commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza przegląd ACP i zabezpieczeń, m.in. obsługę importu stylów, pobieranie zdalnych plików, CSRF wybranych narzędzi oraz odporność na błędne dane. Właściciel projektu potwierdza, że demo na hostingu z PHP 8.5 działa bez błędów. To potwierdza działanie tej instalacji; nie jest gwarancją zgodności z każdą konfiguracją PHP lub MySQL.
 
 ### Co zostało sprawdzone
 
-- Po commicie `db0c28a` wszystkie 289 plików PHP przeszły lokalny `php -l` na PHP 8.2.28.
-- Właściciel projektu potwierdza, że demo 1.13.0 na hostingu z PHP 8.5 działa bez błędów.
+- Właściciel projektu potwierdza, że demo 1.13.0 działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
 - Zweryfikowano wszystkie 450 wpisów sum kontrolnych i rozmiarów w `check_data.php` oraz wykonano statyczny przegląd bezpieczeństwa; wyniki i pozostałe ryzyka opisuje [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
 - W tym lokalnym przeglądzie nie wykonywano instalacji ani migracji MySQL. Wersji bazy używanej przez demo nie podano, dlatego nie deklarujemy zgodności z każdą wersją MySQL.
 
 ## Zalecenia wdrożeniowe
 
-1. Traktuj PHP 8.5.12, PHP 8.4.27 i MySQL 9.7.4/26.10.0 jako bieżące wersje upstream, a nie zatwierdzoną macierz wsparcia tego archiwalnego forum.
+1. Aktualne wydania upstream to PHP 8.5.12, PHP 8.4.27 oraz MySQL 9.7.4/26.10.0. Wymaganiem plików 1.13.0 jest PHP 8.5.x z MySQLi.
 2. Do sprawdzania bazy wybieraj serię LTS, np. MySQL 9.7, zamiast Innovation. Zgodność forum z LTS również wymaga testu na kopii instalacji.
 3. Przed aktualizacją serwera lub migracją bazy wykonaj kopię plików i bazy. Przeprowadź test na kopii, włącz logowanie błędów PHP i sprawdź logi po instalacji, logowaniu, wysyłaniu PW, publikowaniu postów oraz operacjach w ACP.
-4. Nie podawaj historycznych wymagań PHP 4 i MySQL 3.2 z oryginalnej dokumentacji jako wymagań współczesnego serwera ani gwarancji działania.
-5. Pamiętaj, że zgodność techniczna nie jest równoznaczna z audytem bezpieczeństwa. Przed publicznym użyciem potrzebny jest odrębny audyt.
+4. Pamiętaj, że zgodność techniczna nie jest równoznaczna z audytem bezpieczeństwa. Przed publicznym użyciem potrzebny jest odrębny audyt.
