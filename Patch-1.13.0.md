@@ -17,7 +17,7 @@ Nową instalację wykonuje się przez `install.php`. Aktualizacja bazy z 1.12.9 
 
 ## Uzupełniające poprawki 1.13.0 z 27 października 2026
 
-Commit [`df6fe69`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/df6fe69) uzupełnia zgodność z PHP 8 i poprawia błędy zgłoszone podczas uruchamiania forum:
+Ta część poprawek uzupełnia zgodność z PHP 8 i naprawia błędy zgłoszone podczas uruchamiania forum:
 
 - zabezpiecza wysyłkę e-mailowych powiadomień o prywatnej wiadomości przed błędem `count()` dla nieustawionych list CC/BCC; wiadomość mogła zostać zapisana, po czym żądanie kończyło się HTTP 500;
 - inicjalizuje flagę powiadomienia GG i diagnostykę SQL w komunikatach;
@@ -26,7 +26,7 @@ Commit [`df6fe69`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/df6fe69) uzu
 
 ## Uzupełniający audyt i poprawki — 27 października 2026
 
-Commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza poprawki 1.13.0 o przegląd ACP i statyczny audyt bezpieczeństwa repozytorium:
+Wprowadzono również przegląd ACP i statyczny audyt bezpieczeństwa repozytorium:
 
 - Utwardzono obsługę brakujących i niepoprawnych danych w wybranych narzędziach ACP, m.in. przebudowie indeksu wyszukiwarki, konfiguracji, mailach grupowych, emotikonach i statystykach.
 - Usunięto `eval()` z podstawiania pól szablonów e-maili; odczyt wybranych danych serializowanych blokuje tworzenie obiektów PHP.
@@ -40,3 +40,5 @@ Commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) roz
 Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytorium. Właściciel projektu potwierdza, że demo 1.13.0 działa na PHP 8.5 i wszystkie funkcje działają bez błędów. W lokalnym audycie nie wykonywano integracyjnych testów MySQL ani migracji; wersji bazy używanej przez demo nie podano.
 
 Audyt nie usuwa wszystkich ryzyk. W repozytorium pozostają ręcznie składane zapytania SQL, niejednolite kodowanie HTML, historyczny mechanizm sesji i cookies oraz formularze bez globalnego CSRF. `eval()` w kompilatorze szablonów/BBCode i warunkach modułów statystyk pozostaje zależny od lokalnych plików kodu i konfiguracji; nie instaluj niezaufanych stylów ani modułów. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
+
+Szczegółową listę zmian zawiera [historia wszystkich commitów](https://github.com/Sh4d0v/phpbb_by_przemo/commits/main/).

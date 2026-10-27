@@ -32,7 +32,7 @@ MySQL publikuje osobne serie LTS i Innovation:
 - Instalator nie ustala minimalnego numeru wersji serwera MySQL/MariaDB. Zalecanym punktem odniesienia jest wspierana linia MySQL LTS — obecnie MySQL 9.7 LTS (9.7.4 na dzień 27 października 2026). Zgodność konkretnej wersji bazy trzeba potwierdzić na kopii instalacji; wersja bazy używana przez demo nie jest podana.
 
 
-Poprawki 1.13.0 powstawały m.in. na podstawie błędów zgłoszonych przy uruchomieniu na PHP 8.4–8.5. Najnowszy commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza przegląd ACP i zabezpieczeń, m.in. obsługę importu stylów, pobieranie zdalnych plików, CSRF wybranych narzędzi oraz odporność na błędne dane. Właściciel projektu potwierdza, że demo na hostingu z PHP 8.5 działa bez błędów. To potwierdza działanie tej instalacji; nie jest gwarancją zgodności z każdą konfiguracją PHP lub MySQL.
+W wydaniu 1.13.0 wprowadzono wiele poprawek i naprawiono wiele błędów, m.in. w Panelu Administracyjnym, instalatorze, imporcie stylów, pobieraniu zdalnych plików, ochronie CSRF wybranych narzędzi oraz obsłudze PHP 8.5. Pełna [historia wszystkich commitów](https://github.com/Sh4d0v/phpbb_by_przemo/commits/main/) zawiera szczegółową listę zmian. Właściciel projektu potwierdza, że demo działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
 
 ### Co zostało sprawdzone
 
