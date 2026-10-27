@@ -35,6 +35,13 @@ Wprowadzono również przegląd ACP i statyczny audyt bezpieczeństwa repozytori
 - `check_files.php` i `dbloader/` otrzymały tokeny CSRF dla obsługiwanych zmian stanu; naprawiono również obsługę formularzy napraw w `check_files.php`.
 - Odświeżono cały manifest `check_data.php` i sprawdzono jego 450 sum oraz rozmiarów.
 
+### Kolejne poprawki Panelu Administracyjnego
+
+- Naprawiono błąd krytyczny w zakładce ustawień profilu, który wynikał ze starego, niezacytowanego klucza językowego.
+- Naprawiono podstrony konfiguracji załączników, kategorii, limitów i synchronizacji, usuwając próbę zwolnienia wyniku zapytania zwolnionego już wcześniej przez `common.php`.
+- Uodporniono formularz pól profilu na brak tabeli oraz nieprzesłane pola formularza, tak aby strona nadal mogła się wyświetlić i pozwolić na utworzenie pierwszego pola.
+- Usunięto nieaktualną zakładkę Uaktualnienia i plik przekierowujący do nieistniejącej strony autora.
+
 ## Sprawdzenia i ograniczenia
 
 Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytorium. Właściciel projektu potwierdza, że demo 1.13.0 działa na PHP 8.5 i wszystkie funkcje działają bez błędów. W lokalnym audycie nie wykonywano integracyjnych testów MySQL ani migracji; wersji bazy używanej przez demo nie podano.
