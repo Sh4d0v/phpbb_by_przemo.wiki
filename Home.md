@@ -1,10 +1,11 @@
 # phpBB modified by Przemo
 
-Witaj w dokumentacji archiwalnej kopii polskiej modyfikacji phpBB 2 stworzonej przez Przema. Repozytorium zawiera wersję 1.12.9.
+Witaj w dokumentacji archiwalnej kopii polskiej modyfikacji phpBB 2 stworzonej przez Przema. Repozytorium zawiera wersję archiwalną 1.12.9 oraz wydanie projektu 1.13.0.
 
 ## Strony
 
 - [Instalacja](Instalacja)
+- [Patch 1.13.0](Patch-1.13.0)
 - [Aktualizacja i migracja](Aktualizacja-i-migracja)
 - [Konfiguracja i utrzymanie](Konfiguracja-i-utrzymanie)
 - [Struktura projektu](Struktura-projektu)
