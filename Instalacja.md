@@ -1,6 +1,6 @@
 # Instalacja
 
-Poniższe kroki odtwarzają sposób opisany w materiałach projektu. Dotyczą historycznego kodu phpBB by Przemo 1.12.9 i nie stanowią potwierdzenia, że oprogramowanie działa bezpiecznie na współczesnym hostingu.
+Poniższe kroki opisują instalator `install.php` z bieżącego repozytorium w wydaniu 1.13.0, z uwzględnieniem archiwalnych materiałów projektu. Nie stanowią potwierdzenia pełnej zgodności ani bezpieczeństwa na współczesnym hostingu; aktualny stan opisuje strona [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
 
 ## Przed instalacją
 

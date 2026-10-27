@@ -17,4 +17,4 @@ Najważniejsze katalogi tej kopii:
 
 Punkty wejścia aplikacji znajdują się w katalogu głównym, m.in. `index.php`, `viewforum.php`, `viewtopic.php`, `posting.php`, `login.php` i `install.php`. `config.php` zawiera dane połączenia z bazą; w repozytorium tej kopii jest pusty plik startowy.
 
-Kod aktualizatora opisuje wersję 1.12.8 jako źródłową, a `scripts/update.sql` wskazuje wersję docelową 1.12.9. Weryfikuj wersję rzeczywistej instalacji przed uruchomieniem narzędzi migracyjnych.
+`scripts/update.php` uruchamia aktualizację bazy Przema 1.12.9 do 1.13.0 przez plik `scripts/update.sql`; w rozpoznanej instalacji oryginalnego phpBB 2.0.x może także dołączyć `scripts/update_orig.sql`. Przed migracją zweryfikuj wersję źródłową i dane w opcjonalnych tabelach, które aktualizator usuwa. Zobacz [Aktualizacja i migracja](Aktualizacja-i-migracja).

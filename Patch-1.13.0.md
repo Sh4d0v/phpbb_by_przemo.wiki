@@ -15,8 +15,17 @@ Patch 1.13.0 to opublikowana aktualizacja archiwalnego kodu phpBB by Przemo. Zmi
 
 Nową instalację wykonuje się przez `install.php`. Aktualizacja bazy z 1.12.9 używa `scripts/update.php`, a następnie należy wgrać pliki 1.13.0, zachowując `config.php`. Przed migracją wykonaj kopię plików i bazy oraz sprawdź ją na kopii środowiska.
 
+## Uzupełniające poprawki 1.13.0 z 27 października 2026
+
+Commit [`df6fe69`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/df6fe69) uzupełnia zgodność z PHP 8 i poprawia błędy zgłoszone podczas uruchamiania forum:
+
+- zabezpiecza wysyłkę e-mailowych powiadomień o prywatnej wiadomości przed błędem `count()` dla nieustawionych list CC/BCC; wiadomość mogła zostać zapisana, po czym żądanie kończyło się HTTP 500;
+- inicjalizuje flagę powiadomienia GG i diagnostykę SQL w komunikatach;
+- zabezpiecza brakujące indeksy w podglądach postów i brakujące wartości w profilu oraz formularzu publikowania;
+- aktualizuje sumy kontrolne i rozmiary zmienionych plików w `check_data.php`.
+
 ## Sprawdzenia i ograniczenia
 
-Lokalnie sprawdzono składnię 289 plików PHP na PHP 8.2.28, utworzenie/weryfikację nowego hasha i sumę kontrolną skryptu migracji. Nie uruchomiono migracji na rzeczywistym MySQL ani pełnych testów aplikacji. PHP 8.5 i MySQL 8.4 nie zostały tu zweryfikowane.
+Wcześniej sprawdzono składnię 289 plików PHP na lokalnym PHP 8.2.28. Zmienione w powyższym commicie pliki ponownie przeszły `php -l` na PHP 8.2.28. Ręczne próby na zgłoszonym hostingu z PHP 8.4–8.5 ujawniły błędy, które były podstawą kolejnych poprawek; pełna funkcjonalność po wdrożeniu commita `df6fe69` nie została jeszcze potwierdzona. Migracji ani pełnego działania aplikacji nie sprawdzono na aktualnych wydaniach MySQL. Nie publikujemy więc gwarantowanej macierzy zgodności z najnowszym PHP/MySQL.
 
-To wydanie nie zamyka wszystkich ryzyk bezpieczeństwa. Do dalszego audytu pozostają ręcznie składane zapytania SQL, kodowanie wyjścia HTML, pobieranie zdalnych avatarów (SSRF), sesje i cookies oraz formularze mutujące. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
+To wydanie nie zamyka wszystkich ryzyk bezpieczeństwa. Do dalszego audytu pozostają ręcznie składane zapytania SQL, kodowanie wyjścia HTML, pobieranie zdalnych avatarów (SSRF), sesje i cookies oraz formularze mutujące. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).

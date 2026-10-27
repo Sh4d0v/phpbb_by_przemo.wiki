@@ -6,18 +6,20 @@ Procedury poniżej pochodzą z materiałów archiwalnych. Aktualizatory modyfiku
 
 Przed każdą migracją wykonaj kopię całej bazy (struktura i dane) oraz wszystkich plików forum. Sprawdź, czy kopie da się odczytać. Najpierw przeprowadź procedurę na kopii w odizolowanym środowisku.
 
-## Aktualizacja istniejącej instalacji by Przemo
+## Aktualizacja instalacji by Przemo do 1.13.0
 
-Dokumentacja dołączona do pakietu opisuje aktualizator dla wersji 1.5–1.9.5, natomiast kod `scripts/update.php` w tej kopii identyfikuje aktualizację bazy z 1.12.8 do 1.12.9. Stosuj instrukcję zgodną z faktyczną wersją źródłową; nie zakładaj, że jedna ścieżka obejmuje wszystkie wydania.
+W bieżącym repozytorium `scripts/update.php` i `scripts/update.sql` przygotowują bazę Przema 1.12.9 do wersji 1.13.0. Skrypt sprawdza typ instalacji i dla oryginalnego phpBB 2.0.x może dołączyć `scripts/update_orig.sql`. Nie zakładaj, że ta ścieżka bezpośrednio obejmuje każdą starszą wersję Przema; potwierdź źródłową wersję w konfiguracji forum i przeanalizuj instrukcje wyświetlone przez aktualizator.
 
-1. Zaloguj się jako administrator.
-2. Wgraj katalog `scripts/` z właściwego pakietu do katalogu forum.
-3. Otwórz `/scripts/update.php` i uruchom aktualizację bazy zgodnie z komunikatami.
-4. Sprawdź zgłoszone niewykonane instrukcje SQL. Nie wykonuj w ciemno pliku `update.sql` ręcznie — oryginalny komunikat ostrzega, że nie zawiera wszystkich instrukcji aktualizatora.
-5. Wgraj pliki nowej wersji, zachowując dotychczasowy `config.php`.
-6. Sprawdź Panel Administracyjny, kontrolę systemu, prawa zapisu, style i konfigurację.
+1. Wykonaj kopię plików i całej bazy danych. Najpierw przeprowadź operację na kopii środowiska.
+2. Sprawdź, czy baza ma prefiks zgodny z konfiguracją forum oraz czy aktualizacja dotyczy wersji 1.12.9.
+3. Zaloguj się do forum jako administrator. Wgraj katalog `scripts/` z wydania 1.13.0 i uruchom `/scripts/update.php`. Aktualizator czyta i przetwarza pliki SQL; nie uruchamiaj `update.sql` ręcznie ani ponownie po częściowym błędzie bez wcześniejszego sprawdzenia stanu bazy.
+4. Przeczytaj wynik dla każdej wykonanej i pominiętej instrukcji. Sprawdź je z kopią bazy i listą używanych modyfikacji.
+5. Zgodnie z instrukcją dołączoną do aktualizatora, po zakończeniu aktualizacji bazy wgraj pliki wersji 1.13.0, zachowując dotychczasowy `config.php`.
+6. Zablokuj lub usuń publiczny dostęp do `scripts/update.php`. Sprawdź logowanie, forum, prywatne wiadomości, publikowanie, style i Panel Administracyjny.
 
-W archiwalnej instrukcji aktualizacji do 1.12.9 zaleca się najpierw uruchomić skrypt aktualizacji bazy, a następnie nadpisać pliki forum, pozostawiając stary `config.php`.
+**Uwaga na dane opcjonalnych modyfikacji:** `scripts/update.sql` usuwa tabele galerii albumów (`album*`), chatboxa (`chatbox*`), Photo Album (`pa_*`) i portalu (`portal_config`), usuwa też pola urodzin użytkownika i jeden wpis modułu statystyk. Jeżeli instalacja przechowuje w nich potrzebne dane, nie wykonuj aktualizacji przed przygotowaniem eksportu i zaplanowaniem migracji tych danych. Aktualizator dopasowuje prefiks `phpbb_` do prefiksu instalacji.
+
+Wersję 1.13.0 instaluj na kopii i sprawdź przed podmianą plików. Szczegóły poprawek i ograniczenia zgodności opisuje [Patch 1.13.0](Patch-1.13.0) oraz [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
 
 ## Migracja z oryginalnego phpBB 2.0.x
 
