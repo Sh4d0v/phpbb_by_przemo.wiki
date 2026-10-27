@@ -25,14 +25,14 @@ MySQL publikuje osobne serie LTS i Innovation:
 
 1.13.0 modernizuje część archiwalnego kodu phpBB2, w tym obsługę składni PHP 8, wycofanych funkcji PHP, sterownika `mysqli` i weryfikacji haseł. Konfiguracje dawnych sterowników `mysql` i `mysql4` są kierowane do `mysqli`. Nie oznacza to, że każda funkcja forum została przetestowana ze wszystkimi aktualnymi wydaniami PHP i MySQL.
 
-Poprawki 1.13.0 powstawały m.in. na podstawie błędów zgłoszonych przy uruchomieniu na PHP 8.4–8.5. Najnowszy commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza przegląd ACP i zabezpieczeń, m.in. obsługę importu stylów, pobieranie zdalnych plików, CSRF wybranych narzędzi oraz odporność na błędne dane. Nie oznacza to potwierdzenia pełnego działania wszystkich funkcji na tych wersjach PHP.
+Poprawki 1.13.0 powstawały m.in. na podstawie błędów zgłoszonych przy uruchomieniu na PHP 8.4–8.5. Najnowszy commit [`db0c28a`](https://github.com/Sh4d0v/phpbb_by_przemo/commit/db0c28a) rozszerza przegląd ACP i zabezpieczeń, m.in. obsługę importu stylów, pobieranie zdalnych plików, CSRF wybranych narzędzi oraz odporność na błędne dane. Właściciel projektu potwierdza, że demo na hostingu z PHP 8.5 działa bez błędów. To potwierdza działanie tej instalacji; nie jest gwarancją zgodności z każdą konfiguracją PHP lub MySQL.
 
 ### Co zostało sprawdzone
 
 - Po commicie `db0c28a` wszystkie 289 plików PHP przeszły lokalny `php -l` na PHP 8.2.28.
-- Zweryfikowano wszystkie 450 wpisów sum kontrolnych i rozmiarów w `check_data.php`.
-- Wykonano statyczne wyszukiwanie ryzykownych konstrukcji; podsumowanie oraz pozostałe ryzyka opisuje [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
-- Nie wykonano pełnej instalacji, migracji ani testów funkcjonalnych na PHP 8.4/8.5 lub MySQL 9.7.4/26.10.0. Nie ma podstaw do deklarowania pełnej zgodności z tymi wydaniami.
+- Właściciel projektu potwierdza, że demo 1.13.0 na hostingu z PHP 8.5 działa bez błędów.
+- Zweryfikowano wszystkie 450 wpisów sum kontrolnych i rozmiarów w `check_data.php` oraz wykonano statyczny przegląd bezpieczeństwa; wyniki i pozostałe ryzyka opisuje [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
+- W tym lokalnym przeglądzie nie wykonywano instalacji ani migracji MySQL. Wersji bazy używanej przez demo nie podano, dlatego nie deklarujemy zgodności z każdą wersją MySQL.
 
 ## Zalecenia wdrożeniowe
 
