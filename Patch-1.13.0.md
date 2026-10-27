@@ -58,3 +58,10 @@ Szczegółową listę zmian zawiera [historia wszystkich commitów](https://gith
 - Usunięto z konfiguracji ACP opcję katalogu forów, która korzystała z tego samego nieaktywnego serwera.
 - Nowe instalacje nie zapisują już `ri_time`, `ri_data` ani `public_category`; skrypt aktualizacji usuwa te pozostałości z istniejących baz.
 - Kontrola plików otrzymała zaktualizowane sumy i rozmiary zmienionych plików.
+
+### Usunięcie Gadu-Gadu
+
+- Usunięto obsługę Gadu-Gadu z rejestracji, profili, widoków użytkowników i postów, powiadomień, shoutboxa oraz ustawień Panelu Administracyjnego.
+- Usunięto pliki klienta i szablonu GG oraz stare ikony AIM; forum nie łączy się już z serwerem bramki ani nie pobiera obrazków statusu Gadu-Gadu.
+- Nowe instalacje nie tworzą pól użytkowników ani ustawień konfiguracyjnych GG. Funkcja „Poleć znajomemu” nadal wysyła e-mail.
+- Dla istniejących baz dołączono jednorazowy skrypt [`scripts/remove_gadu_gadu.sql`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/scripts/remove_gadu_gadu.sql). Przed użyciem wykonaj kopię bazy, zastąp w nim `phpbb_` używanym prefiksem tabel i uruchom go tylko wtedy, gdy baza ma jeszcze wskazane kolumny GG.
