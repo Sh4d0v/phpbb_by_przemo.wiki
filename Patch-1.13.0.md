@@ -51,3 +51,10 @@ Wszystkie 450 wpisów manifestu integralności zgadza się z plikami repozytoriu
 Audyt nie usuwa wszystkich ryzyk. W repozytorium pozostają ręcznie składane zapytania SQL, niejednolite kodowanie HTML, historyczny mechanizm sesji i cookies oraz formularze bez globalnego CSRF. `eval()` w kompilatorze szablonów/BBCode i warunkach modułów statystyk pozostaje zależny od lokalnych plików kodu i konfiguracji; nie instaluj niezaufanych stylów ani modułów. Zobacz raport [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md) oraz stronę [Kompatybilność PHP i MySQL](Kompatybilnosc-PHP-i-MySQL).
 
 Szczegółową listę zmian zawiera [historia wszystkich commitów](https://github.com/Sh4d0v/phpbb_by_przemo/commits/main/).
+
+### Usunięcie nieaktywnego sprawdzacza aktualizacji
+
+- Usunięto z Panelu Administracyjnego baner „Twoje forum jest aktualne”, przekierowanie sprawdzania oraz żądanie HTTP do `www.przemo.org` (w tym przesyłanie wersji, języka, adresu forum i liczby tematów).
+- Usunięto z konfiguracji ACP opcję katalogu forów, która korzystała z tego samego nieaktywnego serwera.
+- Nowe instalacje nie zapisują już `ri_time`, `ri_data` ani `public_category`; skrypt aktualizacji usuwa te pozostałości z istniejących baz.
+- Kontrola plików otrzymała zaktualizowane sumy i rozmiary zmienionych plików.
