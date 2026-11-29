@@ -1,48 +1,40 @@
 # Kompatybilność PHP i MySQL
 
-**Stan informacji o wydaniach: 27 października 2026.** Numery wersji PHP i MySQL poniżej pochodzą z oficjalnych stron projektu. Zmieniają się wraz z kolejnymi wydaniami.
+**Stan informacji o wydaniach upstream: 29 listopada 2026.** Numery wersji i terminy wsparcia zmieniają się wraz z nowymi wydaniami.
 
 ## Aktualne wydania upstream
 
 ### PHP
 
-- Najnowsza stabilna gałąź: **PHP 8.5**, wydanie **8.5.12** z 21 października 2026.
-- Gałąź **PHP 8.4** ma wydanie **8.4.27** z 21 października 2026.
-- PHP 8.5 otrzymuje aktywne wsparcie do 31 grudnia 2027 r. i poprawki bezpieczeństwa do 31 grudnia 2029 r. PHP 8.4 otrzymuje aktywne wsparcie do 31 grudnia 2026 r. i poprawki bezpieczeństwa do 31 grudnia 2028 r.
+- Najnowsza stabilna gałąź PHP to **8.6** (wydanie **8.6.0** z 19 listopada 2026).
+- Najnowsze wydanie z gałęzi wymaganej przez phpBB by Przemo 1.13.1 to **PHP 8.5.13** z 19 listopada 2026. To wydanie zawiera poprawki bezpieczeństwa.
+- PHP 8.5 otrzymuje aktywne wsparcie do 31 grudnia 2027 r., a poprawki bezpieczeństwa do 31 grudnia 2029 r. PHP 8.6 otrzymuje aktywne wsparcie do 31 grudnia 2028 r., a poprawki bezpieczeństwa do 31 grudnia 2030 r.
 
-Źródła: [wydania PHP](https://www.php.net/downloads.php), [cykl wsparcia PHP](https://www.php.net/supported-versions.php).
+Źródła: [wydania PHP](https://www.php.net/downloads.php), [cykl wsparcia PHP](https://www.php.net/supported-versions.php), [ogłoszenie PHP 8.5.13](https://www.php.net/releases/8_5_13.php).
 
 ### MySQL
 
-MySQL publikuje osobne serie LTS i Innovation:
+MySQL publikuje serie LTS i Innovation. Najnowsze wymienione w oficjalnych notach poprawki bezpieczeństwa to **MySQL 9.7.4.1 LTS** i **MySQL 26.10.0.1 Innovation**, obie z 24 listopada 2026 r. Sama obecność wersji w notach nie przesądza o dostępności pakietu dla każdej platformy; przed instalacją sprawdź [stronę pobierania MySQL](https://dev.mysql.com/downloads/mysql/).
 
-- Najnowsze wydanie **LTS**: **MySQL 9.7.4** z 20 października 2026. LTS jest przeznaczony dla środowisk, które wymagają stabilnego zestawu funkcji i długiego okresu wsparcia.
-- Najnowsze wydanie **Innovation**: **MySQL 26.10.0** z 20 października 2026. Seria Innovation szybciej wprowadza nowe funkcje i zmiany zachowania.
+Źródła: [noty MySQL 9.7 LTS](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/), [noty MySQL 26.10 Innovation](https://dev.mysql.com/doc/relnotes/mysql/26.10/en/), [model wydań LTS i Innovation](https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html).
 
-Źródła: [noty wydania MySQL 9.7 LTS](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/), [noty wydania MySQL 26.10 Innovation](https://dev.mysql.com/doc/relnotes/mysql/26.10/en/), [model wydań LTS i Innovation](https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html).
+## Stan phpBB by Przemo 1.13.1
 
-## Stan projektu phpBB by Przemo 1.13.0
+- Wymagane jest **PHP 8.5.x** z rozszerzeniem **`mysqli`**. Instalator sprawdza obecność MySQLi i używa tego sterownika. Demo 1.13.1 działa według właściciela projektu na PHP 8.5.13.
+- Wymagana jest baza MySQL lub kompatybilna MariaDB dostępna przez MySQLi. Konto bazy musi mieć uprawnienia do tworzenia i modyfikowania tabel.
+- Instalator nie ustala minimalnej wersji MySQL/MariaDB. Nie deklarujemy zgodności 1.13.1 z każdą wersją serwera ani z PHP 8.6; przed wdrożeniem sprawdź konkretną konfigurację na kopii forum.
+- Wersja bazy na zrzucie CheckFiles z demo to MySQL 8.4.11-11; nie należy na tej podstawie wyciągać wniosków o obsłudze każdej instalacji.
 
-1.13.0 modernizuje część archiwalnego kodu phpBB2, w tym obsługę składni PHP 8, wycofanych funkcji PHP, sterownika `mysqli` i weryfikacji haseł. Konfiguracje dawnych sterowników `mysql` i `mysql4` są kierowane do `mysqli`. Nie oznacza to, że każda funkcja forum została przetestowana ze wszystkimi aktualnymi wydaniami PHP i MySQL.
+## Co zostało sprawdzone
 
-### Wymagania bieżących plików 1.13.0
-
-- **PHP 8.5.x** z rozszerzeniem **`mysqli`**. Instalator sprawdza to rozszerzenie i wybiera sterownik MySQLi. Właściciel potwierdza, że demo działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
-- **MySQL lub kompatybilny MariaDB**, dostępny z PHP przez MySQLi. Konto bazy musi móc utworzyć i zmodyfikować tabele.
-- Instalator nie ustala minimalnego numeru wersji serwera MySQL/MariaDB. Zalecanym punktem odniesienia jest wspierana linia MySQL LTS — obecnie MySQL 9.7 LTS (9.7.4 na dzień 27 października 2026). Zgodność konkretnej wersji bazy trzeba potwierdzić na kopii instalacji; wersja bazy używana przez demo nie jest podana.
-
-
-W wydaniu 1.13.0 wprowadzono wiele poprawek i naprawiono wiele błędów, m.in. w Panelu Administracyjnym, instalatorze, imporcie stylów, pobieraniu zdalnych plików, ochronie CSRF wybranych narzędzi oraz obsłudze PHP 8.5. Pełna [historia wszystkich commitów](https://github.com/Sh4d0v/phpbb_by_przemo/commits/main/) zawiera szczegółową listę zmian. Właściciel projektu potwierdza, że demo działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
-
-### Co zostało sprawdzone
-
-- Właściciel projektu potwierdza, że demo 1.13.0 działa na PHP 8.5, a wszystkie funkcje działają bez błędów.
-- Zweryfikowano wszystkie 450 wpisów sum kontrolnych i rozmiarów w `check_data.php` oraz wykonano statyczny przegląd bezpieczeństwa; wyniki i pozostałe ryzyka opisuje [`SECURITY_AND_COMPATIBILITY_AUDIT.md`](https://github.com/Sh4d0v/phpbb_by_przemo/blob/main/SECURITY_AND_COMPATIBILITY_AUDIT.md).
-- W tym lokalnym przeglądzie nie wykonywano instalacji ani migracji MySQL. Wersji bazy używanej przez demo nie podano, dlatego nie deklarujemy zgodności z każdą wersją MySQL.
+- Właściciel projektu potwierdza działanie demo 1.13.1 na PHP 8.5.13.
+- CheckFiles w wydaniu sprawdza sumy kontrolne i rozmiary 1007 plików aplikacji, języków, szablonów i wymaganych zasobów; pomija konfigurację, dokumentację, grafiki demonstracyjne, generowany cache oraz instalator usuwany po instalacji.
+- W repozytorium znajduje się statyczny [audyt bezpieczeństwa i zgodności](https://github.com/Sh4d0v/phpbb_by_przemo/blob/1.13.1/SECURITY_AND_COMPATIBILITY_AUDIT.md). Opisuje on zakres lokalnego przeglądu i nierozwiązane ryzyka; nie jest pełnym audytem bezpieczeństwa.
+- Nie wykonywano deklaracji zgodności z każdą wersją MySQL/MariaDB. Przed migracją lub aktualizacją serwera wykonaj kopię plików i bazy oraz test na kopii instalacji.
 
 ## Zalecenia wdrożeniowe
 
-1. Aktualne wydania upstream to PHP 8.5.12, PHP 8.4.27 oraz MySQL 9.7.4/26.10.0. Wymaganiem plików 1.13.0 jest PHP 8.5.x z MySQLi.
-2. Do sprawdzania bazy wybieraj serię LTS, np. MySQL 9.7, zamiast Innovation. Zgodność forum z LTS również wymaga testu na kopii instalacji.
-3. Przed aktualizacją serwera lub migracją bazy wykonaj kopię plików i bazy. Przeprowadź test na kopii, włącz logowanie błędów PHP i sprawdź logi po instalacji, logowaniu, wysyłaniu PW, publikowaniu postów oraz operacjach w ACP.
-4. Pamiętaj, że zgodność techniczna nie jest równoznaczna z audytem bezpieczeństwa. Przed publicznym użyciem potrzebny jest odrębny audyt.
+1. Używaj PHP 8.5.x z `mysqli`; nie zakładaj, że zgodność z PHP 8.6 została sprawdzona.
+2. Wybierz wspieraną wersję bazy danych i zweryfikuj ją na kopii forum.
+3. Przed aktualizacją wykonaj kopię plików i całej bazy. Sprawdź logi po instalacji, logowaniu, wysyłaniu prywatnych wiadomości, publikowaniu postów i operacjach w Panelu Administracyjnym.
+4. Przeczytaj [audyt bezpieczeństwa](https://github.com/Sh4d0v/phpbb_by_przemo/blob/1.13.1/SECURITY_AND_COMPATIBILITY_AUDIT.md); zgodność składniowa i uruchomienie demo nie zastępują audytu wdrożenia.
